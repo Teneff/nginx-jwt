@@ -23,12 +23,12 @@ RUN apk update && apk add --no-cache \
     && mkdir -p /var/lib/nginx/ \
     && mkdir -p /docker-entrypoint.d/ \
     #   Set nginx folder permissions
-    && chown -R daemon:root /var/run/nginx/ \
-    && chown -R daemon:root /var/cache/nginx \
+    && chown -R nginx:root /var/run/nginx/ \
+    && chown -R nginx:root /var/cache/nginx \
     && chmod -R g+w /var/cache/nginx \
     && chmod -R g+w /etc/nginx/http.d \
-    && chown -R daemon:root /var/lib/nginx/ \
-    && chown -R daemon:root /etc/nginx/http.d \
+    && chown -R nginx:root /var/lib/nginx/ \
+    && chown -R nginx:root /etc/nginx/http.d \
     && chown -R daemon:root /docker-entrypoint.d/ \
     #   Remove user directive
     && sed '/^user.*/d' -i /etc/nginx/nginx.conf \
