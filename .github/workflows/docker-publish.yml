@@ -67,6 +67,20 @@ jobs:
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
 
+      # A multi-platform build can't be loaded into the local Docker daemon, so
+      # build the runner's platform first and test it. The publish step below
+      # reuses these layers from the builder's cache.
+      - name: Build image for the smoke test
+        uses: docker/build-push-action@v5.0.0
+        with:
+          context: .
+          load: true
+          tags: nginx-jwt:smoke
+          cache-from: type=gha
+
+      - name: Smoke test
+        run: test/smoke.sh nginx-jwt:smoke
+
       # Build and push Docker image with Buildx (don't push on PR)
       # https://github.com/docker/build-push-action
       - name: Build and push Docker image
