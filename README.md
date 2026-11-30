@@ -1,4 +1,4 @@
-# Alpine 3.22 + Nginx + [nginx-mod-http-auth-jwt][nginx-mod-http-auth-jwt]
+# Alpine 3.24 + Nginx + [nginx-mod-http-auth-jwt][nginx-mod-http-auth-jwt]
 
 The image is intended to serve built (static) js applications with reverse proxy + jwt authorization
 
